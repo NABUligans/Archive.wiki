@@ -30,3 +30,11 @@ This will retrieve the specified menu page from the adaptor. Menu 0 is the main 
 [COMMAND (0x30) | LENGTH (0x0004) | OP (0x01) | MENU (1 byte) | PAGE (1 byte) | ITEM (1 byte)]
 ```
 This will send the current selection to the adaptor. The NABU Launcher then resets the NABU.
+
+# Adaptor Settings
+
+## List Adaptors
+```
+[COMMAND (0x30) | LENGTH (0x0001) | OP (0x01)]
+```
+Returns a list of all the current adaptors
