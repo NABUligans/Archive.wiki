@@ -14,7 +14,7 @@ All commands sent to the adaptor will start with the command 0x30, followed by t
 
 All list operations return the same response:
 ```
-[LENGTH (ushort) | PAGE COUNT (1 byte) | [CHAR COUNT (1 byte) | CHAR (1 byte)]...]
+[LENGTH (ushort) | PAGE COUNT (1 byte) | [CHAR COUNT (1 byte) | CHARS (COUNT bytes)]...]
 ```
 A single byte page count, followed by any number of length prefixed ASCII strings until the frame has been completely read.
 
