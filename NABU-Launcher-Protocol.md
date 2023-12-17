@@ -1,6 +1,6 @@
 # What is it for?
 
-This protocol allows a program running on the NABU, like the NABU Launcher, obtain the items in the source and program lists of a NABU adaptor, like NABU NetSim, and select a program to launch on restart of the NABU.
+This protocol allows a program running on the NABU, like the NABU Launcher, to obtain lists of possible program menus and items from a NABU adaptor, like NABU NetSim, and select a program to launch on restart of the NABU. Where menu list 0 is the list of top-level menus.
  
 The communication between the adaptor and the launcher is all done via frames (like NHACP). 
 ```
@@ -14,7 +14,7 @@ All commands sent to the adaptor will start with the command 0x30, followed by t
 
 All list operations return the same response:
 ```
-[PAGE COUNT (1 byte) | [CHAR COUNT (1 byte) | CHAR (1 byte)]...]
+[LENGTH (ushort) | PAGE COUNT (1 byte) | [CHAR COUNT (1 byte) | CHAR (1 byte)]...]
 ```
 A single byte page count, followed by any number of length prefixed ASCII strings until the frame has been completely read.
 
@@ -29,12 +29,10 @@ This will retrieve the specified menu page from the adaptor. Menu 0 is the main 
 ```
 [COMMAND (0x30) | LENGTH (0x0004) | OP (0x01) | MENU (1 byte) | PAGE (1 byte) | ITEM (1 byte)]
 ```
-This will send the current selection to the adaptor. The NABU Launcher then resets the NABU.
+This will send the current selection to the adaptor. this returns one of these result codes:
 
-# Adaptor Settings
+- 0x00 - Do Nothing
+- 0xFF - Restart
+- 0xFE - Cold Boot
 
-## List Adaptors
-```
-[COMMAND (0x30) | LENGTH (0x0001) | OP (0x01)]
-```
-Returns a list of all the current adaptors
+The receiving program either restarts the NABU or does nothing depending on the result code.
