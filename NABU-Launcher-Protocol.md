@@ -1,4 +1,4 @@
->> This protocol will be replaced in an upcoming release of NABU Launcher
+> ! This protocol will be replaced in an upcoming release of NABU Launcher !
 
 # What is it for?
 
