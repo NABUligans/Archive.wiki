@@ -1,3 +1,5 @@
+>> This protocol will be replaced in an upcoming release of NABU Launcher
+
 # What is it for?
 
 This protocol allows a program running on the NABU, like the NABU Launcher, to obtain lists of possible program menus and items from a NABU adaptor, like NABU NetSim, and select a program to launch on restart of the NABU. Where menu list 0 is the list of top-level menus and selecting one of those items selects menus starting from 1 and above.
